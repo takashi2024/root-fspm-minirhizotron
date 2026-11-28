@@ -125,13 +125,12 @@ ax_bl.text(0.05, 0.15, "along tube", transform=ax_bl.transAxes,
 # Both panel subtitles in figure coordinates so they share the same y height
 FIG_Y = 0.975
 fig.text(0.02, FIG_Y,
-         "(a)  Root system & minirhizotron tube\n"
-         "      Day 84, config B, nearest 10 plants are visualized",
-         fontsize=11, fontweight="bold", va="top",
+         "(a)  Simulated root system and minirhizotron tube",
+         fontsize=14, fontweight="bold", va="top",
          transform=fig.transFigure)
 fig.text(0.52, FIG_Y,
-         "(b)  Minirhizotron station windows (5×5 cm, sky-facing azimuth)",
-         fontsize=11, fontweight="bold", va="top",
+         "(b)  Minirhizotron station windows",
+         fontsize=14, fontweight="bold", va="top",
          transform=fig.transFigure)
 
 os.makedirs(os.path.dirname(FIG_OUT), exist_ok=True)

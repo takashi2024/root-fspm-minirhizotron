@@ -25,10 +25,8 @@ include(joinpath(PROJ, "src", "Plotting.jl"))
 include(joinpath(PROJ, "src", "Config.jl"))
 include(joinpath(PROJ, "src", "Simulation.jl"))
 
-const ENV_JSON  = joinpath(PROJ, "calibration", "fig1_env_D2_281_2mm.json")
+const ENV_JSON  = joinpath(PROJ, "calibration", "fig1_env_B2_143_2mm.json")
 const OUTDIR    = joinpath(PROJ, "output_fig2_tmp", "plot3d")
-# 10 nearest plants to tube axis: column-1 plants alongside the tube y-extent
-const PLANT_IDS = 1:10
 
 mkpath(OUTDIR)
 
@@ -43,7 +41,7 @@ simulate!(cfg.plants, cfg.box, cfg.reg;
     mr_csv_path   = joinpath(cfg.outdir, "fov_tube_fig2a.csv"),
     show_progress = true)
 
-sel = cfg.plants[collect(PLANT_IDS)]
+sel = cfg.plants
 
 # ── Figure ────────────────────────────────────────────────────────────────────
 
@@ -90,18 +88,6 @@ tube_dist_ref = tube_x * cos_az + tube_y_ctr * sin_az
 
 ORDER_LW_BG = Dict{Int,Float32}(0 => 2.0f0, 1 => 0.5f0, 2 => 0.25f0)
 ORDER_LW2   = Dict{Int,Float32}(0 => 2.5f0, 1 => 0.6f0,  2 => 0.35f0)
-
-# Pass 1 — all 32 plants, all orders, faint gray (structural context)
-for pl in cfg.plants
-    for seg in pl.root.segments
-        box.periodic_x && abs(seg.p1[1] - seg.p0[1]) > box.W / 2 && continue
-        box.periodic_y && abs(seg.p1[2] - seg.p0[2]) > box.D / 2 && continue
-        (out_of_range(seg.p0) && out_of_range(seg.p1)) && continue
-        lw = get(ORDER_LW_BG, seg.order, 0.25f0)
-        lines!(ax, [Point3f(seg.p0...), Point3f(seg.p1...)];
-               color = (:gray55, 0.18f0), linewidth = lw)
-    end
-end
 
 # Pass 2a — focal plants, segments BEHIND the tube (dist ≥ tube_dist_ref)
 # drawn before tube so the solid cylinder occludes them

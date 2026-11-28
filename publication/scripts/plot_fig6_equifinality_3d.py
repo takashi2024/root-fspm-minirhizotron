@@ -104,12 +104,6 @@ for row_idx, kcfg in enumerate(K_CONFIGS):
                    s=80, zorder=3, alpha=0.9)
         ax.axhline(0, color="0.5", lw=0.9, ls=(0, (4, 3)), zorder=1)
 
-        r, pval = stats.pearsonr(x, y)
-        p_str = "p<0.05" if pval < 0.05 else f"p={pval:.2f}"
-        ax.text(0.97, 0.05, f"r = {r:+.2f}  ({p_str})",
-                transform=ax.transAxes, ha="right", va="bottom", fontsize=13,
-                color="#333333",
-                bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="0.8", alpha=0.8))
 
         ax.set_xlabel("CMA-ES final objective ($J_{best}$)", fontsize=15)
         ax.set_ylabel(col_title.split("  ")[1] if col_idx > 0 else col_title.split("  ")[1],
