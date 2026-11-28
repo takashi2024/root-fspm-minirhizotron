@@ -49,12 +49,12 @@ envs = {cfg: load_env(cfg) for cfg in CONFIGS}
 
 # ── Figure layout: 2 cols × 3 rows ────────────────────────────────────────────
 
-fig = plt.figure(figsize=(14, 12))
+fig = plt.figure(figsize=(14, 13))
 
 gs_plans = fig.add_gridspec(2, 2,
-    left=0.09, right=0.97,
-    top=0.97, bottom=0.06,
-    wspace=0.30, hspace=0.32)
+    left=0.09, right=0.96,
+    top=0.96, bottom=0.06,
+    wspace=0.32, hspace=0.45)
 
 plan_positions = [(0, 0), (0, 1), (1, 0), (1, 1)]
 axes_top = [fig.add_subplot(gs_plans[r, c]) for r, c in plan_positions]
@@ -127,7 +127,7 @@ def draw_plan_view(ax, env):
 
 for ax, cfg in zip(axes_top, CONFIGS):
     draw_plan_view(ax, envs[cfg])
-    ax.set_title(CONFIG_LABELS[cfg], fontsize=18, fontweight="bold", pad=5)
+    ax.set_title(CONFIG_LABELS[cfg], fontsize=17, fontweight="bold", pad=14)
 
 # ── Save ─────────────────────────────────────────────────────────────────────
 
